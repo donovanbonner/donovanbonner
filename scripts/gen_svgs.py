@@ -137,7 +137,6 @@ ASSETS = {
     "s02.svg": section("02", "the work"),
     "work.svg": work(),
     "building.svg": building(),
-    "s03.svg": section("03", "telemetry"),
     "footer.svg": footer(),
 }
 
