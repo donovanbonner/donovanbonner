@@ -93,28 +93,7 @@ def whoami():
     return wrap((820, 254), body)
 
 
-# --- the work card (clickable -> NeuroScan AI repo) ------------------------
-def _b(txt, y, x=30, lead=True):
-    pre = f'<tspan fill="{MUTED}">&gt;&#160;</tspan>' if lead else ''
-    return f'  <text x="{x}" y="{y}" font-size="15" fill="{INK}">{pre}{txt}</text>'
-
-def work():
-    body = f'''  <rect x="1" y="1" width="818" height="316" rx="11" fill="none" stroke="{INK}" stroke-opacity="0.22" stroke-width="1.5"/>
-  <text x="30" y="48" font-size="16">{prompt("$", "open neuroscan-ai")}</text>
-  <text x="30" y="88" font-size="18" font-weight="700" fill="{INK}">NeuroScan AI<tspan font-weight="400" fill="{MUTED}">&#160;&#160;—&#160;&#160;full-stack MRI tumor diagnostics</tspan></text>
-{_b("Cassandra, a fine-tuned EfficientNet CNN, separates three", 126)}
-{_b("tumor types from healthy MRI at 93.3% test accuracy.", 151, x=46, lead=False)}
-{_b("Grad-CAM heatmaps trace the gradient back to show exactly", 184)}
-{_b("where the model looked — explainable, not a black box.", 209, x=46, lead=False)}
-{_b("Next.js + FastAPI, with a retrieval-grounded assistant", 242)}
-{_b("that explains each result in plain language.", 267, x=46, lead=False)}
-  <text x="30" y="302" font-size="14" fill="{MUTED}">pytorch &#183; deep learning &#183; full-stack</text>
-  <rect x="626" y="284" width="166" height="30" rx="6" fill="none" stroke="{INK}" stroke-opacity="0.55"/>
-  <text x="709" y="304" text-anchor="middle" font-size="14" font-weight="700" fill="{INK}">view repo →</text>'''
-    return wrap((820, 318), body)
-
-
-# --- "building something new" teaser (slim banner under the work card) -----
+# --- "building something new" teaser --------------------------------------
 def building():
     body = f'''  <circle cx="12" cy="21" r="4.5" fill="{INK}">
     <animate attributeName="fill-opacity" values="1;0.25;1" dur="1.6s" repeatCount="indefinite"/>
@@ -135,7 +114,6 @@ ASSETS = {
     "s01.svg": section("01", "whoami"),
     "whoami.svg": whoami(),
     "s02.svg": section("02", "the work"),
-    "work.svg": work(),
     "building.svg": building(),
     "footer.svg": footer(),
 }

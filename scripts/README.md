@@ -6,8 +6,8 @@ is generated — edit these scripts, not the SVGs.
 
 ## scripts
 
-- **`gen_svgs.py`** — header, section labels, whoami, work (NeuroScan AI),
-  the "building in stealth" teaser, and footer. Pure/static; no network.
+- **`gen_svgs.py`** — header, section labels, whoami, the "building in stealth"
+  teaser, and footer. Pure/static; no network.
 
 Light variants are authored with dark ink; dark variants are derived by a
 color swap, so the two never drift.
