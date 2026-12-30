@@ -18,8 +18,8 @@ ROOT = os.path.dirname(HERE)
 LIGHT_PATH = os.path.join(ROOT, "assets", "profile.svg")
 DARK_PATH = os.path.join(ROOT, "assets", "dark", "profile.svg")
 
-WIDTH = 900
-HEIGHT = 500
+WIDTH = 980
+HEIGHT = 680
 FONT = (
     "ui-monospace,'SF Mono','JetBrains Mono','Cascadia Code',"
     "'Fira Code',Menlo,Consolas,monospace"
@@ -89,11 +89,13 @@ def spec_tspan(x: int, y: int, key: str, value: str, theme: dict[str, str]) -> s
 
 def build_svg(theme: dict[str, str], ascii_lines: list[str]) -> str:
     ink, muted, line = theme["ink"], theme["muted"], theme["line"]
+    ascii_y, leading = 70, 16
+    height = max(HEIGHT, int(ascii_y + len(ascii_lines) * leading + 58))
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" '
-        f'viewBox="0 0 {WIDTH} {HEIGHT}" font-family="{FONT}" fill="none">',
-        f'  <rect width="{WIDTH}" height="{HEIGHT}" rx="14" fill="{theme["bg"]}"/>',
-        f'  <rect x="1" y="1" width="{WIDTH - 2}" height="{HEIGHT - 2}" rx="13" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" '
+        f'viewBox="0 0 {WIDTH} {height}" font-family="{FONT}" fill="none">',
+        f'  <rect width="{WIDTH}" height="{height}" rx="14" fill="{theme["bg"]}"/>',
+        f'  <rect x="1" y="1" width="{WIDTH - 2}" height="{height - 2}" rx="13" '
         f'fill="{theme["panel"]}" stroke="{line}" stroke-width="1.5"/>',
         f'  <circle cx="28" cy="26" r="5" fill="none" stroke="{muted}" stroke-opacity="0.7"/>',
         f'  <circle cx="46" cy="26" r="5" fill="none" stroke="{muted}" stroke-opacity="0.7"/>',
@@ -103,9 +105,9 @@ def build_svg(theme: dict[str, str], ascii_lines: list[str]) -> str:
         f'  <line x1="18" y1="44" x2="{WIDTH - 18}" y2="44" stroke="{line}" stroke-width="1"/>',
     ]
 
-    ascii_x, ascii_y, leading = 20, 70, 15.5
+    ascii_x = 20
     parts.append(
-        f'  <text x="{ascii_x}" y="{ascii_y}" font-size="12.5" fill="{ink}" '
+        f'  <text x="{ascii_x}" y="{ascii_y}" font-size="14.5" fill="{ink}" '
         f'xml:space="preserve" style="white-space:pre">'
     )
     for i, row in enumerate(ascii_lines):
@@ -113,7 +115,7 @@ def build_svg(theme: dict[str, str], ascii_lines: list[str]) -> str:
         parts.append(f'    <tspan x="{ascii_x}" y="{y}">{escape(row)}</tspan>')
     parts.append("  </text>")
 
-    spec_x, y, lead = 478, 74, 21
+    spec_x, y, lead = 530, 82, 22
     parts.append(
         f'  <text x="{spec_x}" y="{y}" font-size="13" fill="{ink}" '
         f'xml:space="preserve" style="white-space:pre">'
@@ -156,9 +158,9 @@ def build_svg(theme: dict[str, str], ascii_lines: list[str]) -> str:
         y += lead
     parts.append("  </text>")
 
-    footer_y = HEIGHT - 26
+    footer_y = height - 26
     parts.append(
-        f'  <line x1="18" y1="{HEIGHT - 46}" x2="{WIDTH - 18}" y2="{HEIGHT - 46}" '
+        f'  <line x1="18" y1="{height - 46}" x2="{WIDTH - 18}" y2="{height - 46}" '
         f'stroke="{line}" stroke-width="1"/>'
     )
     parts.append(

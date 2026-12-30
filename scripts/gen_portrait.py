@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-"""Turn Donovan's profile photo into a head-and-shoulders ASCII portrait.
+"""Turn Donovan's profile photo into a readable ASCII portrait.
 
 The source photo is never committed. Pass a local path, or let the script
-download the public profile image into a temp file. Background removal uses
-rembg when it is installed; otherwise the crop still runs, with a busier
-backdrop.
+download the public profile image into a temp file.
 
     python3 scripts/gen_portrait.py
     python3 scripts/gen_portrait.py /path/to/photo.jpg
@@ -16,16 +14,18 @@ import sys
 import tempfile
 import urllib.request
 
-from PIL import Image, ImageEnhance, ImageFilter, ImageOps
+import cv2
+import numpy as np
+from PIL import Image
 
 PHOTO_URL = (
     "https://pbs.twimg.com/profile_images/1896400524754227200/m88Dlce3_400x400.jpg"
 )
-COLS = 56
+COLS = 60
+ROWS = 36
 RAMP = " .:-=+*#%@"
-# JetBrains Mono is ~0.56em wide; 15px leading keeps the face from squashing.
-CHAR_ASPECT = 8.4 / 15.0
-HEAD_SHOULDERS = 0.70  # fraction of the subject height to keep
+# Keep the beanie, headphones, face, and the top of the jacket.
+HEAD_SHOULDERS = 0.56
 
 
 def download_photo(dest: str) -> str:
@@ -46,25 +46,23 @@ def load_photo(path: str | None) -> Image.Image:
 def cut_background(im: Image.Image) -> Image.Image:
     try:
         from rembg import remove
-    except ImportError:
-        print(
-            "rembg is not installed; keeping the original background. "
-            "pip install rembg onnxruntime",
-            file=sys.stderr,
-        )
-        return im.convert("RGBA")
+    except ImportError as exc:
+        raise SystemExit(
+            "rembg is required to segment the portrait. "
+            "pip install rembg onnxruntime"
+        ) from exc
     return remove(im.convert("RGBA"))
 
 
 def crop_head_shoulders(im: Image.Image) -> Image.Image:
-    alpha = im.split()[-1]
-    bbox = alpha.point(lambda p: 255 if p > 20 else 0).getbbox()
-    if not bbox:
+    alpha = np.array(im.split()[-1])
+    ys, xs = np.where(alpha > 20)
+    if len(xs) == 0:
         return im
-    left, top, right, bottom = bbox
-    height = bottom - top
-    cut = top + int(height * HEAD_SHOULDERS)
-    pad = 6
+    left, right = int(xs.min()), int(xs.max())
+    top, bottom = int(ys.min()), int(ys.max())
+    cut = top + int((bottom - top) * HEAD_SHOULDERS)
+    pad = 4
     box = (
         max(0, left - pad),
         max(0, top - pad),
@@ -74,69 +72,69 @@ def crop_head_shoulders(im: Image.Image) -> Image.Image:
     return im.crop(box)
 
 
-def to_gray(im: Image.Image) -> Image.Image:
-    """Composite onto white, lift shadows, and open up the face."""
-    rgba = im.convert("RGBA")
-    white = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
-    gray = Image.alpha_composite(white, rgba).convert("L")
+def prepare_gray(im: Image.Image) -> tuple[np.ndarray, np.ndarray]:
+    """Segmented grayscale with CLAHE, gamma, and edge emphasis."""
+    rgba = np.array(im.convert("RGBA"))
+    rgb, alpha = rgba[:, :, :3], rgba[:, :, 3]
+    subject = alpha > 24
+    gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
+    gray = np.where(subject, gray, 255).astype(np.uint8)
 
-    lut = [int(((i / 255.0) ** 0.80) * 255) for i in range(256)]
-    gray = gray.point(lut)
-    gray = _boost_face(gray)
-    gray = ImageOps.autocontrast(gray, cutoff=1)
-    gray = ImageEnhance.Contrast(gray).enhance(1.42)
-    return gray.filter(ImageFilter.UnsharpMask(radius=1.0, percent=190, threshold=1))
+    clahe = cv2.createCLAHE(clipLimit=2.6, tileGridSize=(6, 6))
+    gray = np.where(subject, clahe.apply(gray), 255).astype(np.uint8)
 
+    # Lift midtones so skin stays lighter than the beanie and jacket.
+    lifted = np.clip((gray / 255.0) ** 0.70 * 255.0 + 8, 0, 255)
+    gray = np.where(subject, lifted, 255).astype(np.uint8)
+    gray = np.where(subject, cv2.bilateralFilter(gray, 5, 40, 40), 255).astype(np.uint8)
 
-def _boost_face(gray: Image.Image) -> Image.Image:
-    """Local contrast on the face so eyes and mouth survive the ASCII ramp."""
-    w, h = gray.size
-    px = gray.load()
-    # Face sits upper-right in this three-quarter crop.
-    cx, cy = w * 0.62, h * 0.34
-    rx, ry = w * 0.24, h * 0.26
-    samples = []
-    for y in range(h):
-        for x in range(w):
-            nx = (x - cx) / rx
-            ny = (y - cy) / ry
-            if nx * nx + ny * ny <= 0.45:
-                samples.append(px[x, y])
-    if not samples:
-        return gray
-    face_mean = sum(samples) / len(samples)
-    out = gray.copy()
-    dest = out.load()
-    for y in range(h):
-        for x in range(w):
-            nx = (x - cx) / rx
-            ny = (y - cy) / ry
-            falloff = nx * nx + ny * ny
-            if falloff >= 1.0:
-                continue
-            mask = min(1.0, 1.15 * (1.0 - falloff))
-            boosted = (px[x, y] - face_mean) * 1.65 + face_mean
-            dest[x, y] = int(max(0, min(255, px[x, y] * (1 - mask) + boosted * mask)))
-    return out
+    blur = cv2.GaussianBlur(gray, (0, 0), 0.8)
+    edges = cv2.Canny(blur, 28, 90)
+    edges = cv2.dilate(edges, np.ones((2, 2), np.uint8), iterations=1)
+    marked = gray.astype(np.float32)
+    marked = np.where(subject & (edges > 0), np.clip(marked * 0.52 - 4, 0, 255), marked)
+    marked = _lighten_face(marked, subject)
+    return np.where(subject, marked, 255).astype(np.uint8), alpha
 
 
-def to_ascii(gray: Image.Image, cols: int = COLS) -> list[str]:
-    rows = max(8, round(cols * (gray.height / gray.width) * CHAR_ASPECT))
-    small = gray.resize((cols, rows), Image.Resampling.LANCZOS)
-    px = small.load()
+def _lighten_face(gray: np.ndarray, subject: np.ndarray) -> np.ndarray:
+    """Keep the face mid-tone so eyes, nose, and mouth stay visible."""
+    h, w = gray.shape
+    yy, xx = np.mgrid[0:h, 0:w]
+    cx, cy, rx, ry = w * 0.62, h * 0.38, w * 0.22, h * 0.28
+    falloff = ((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2
+    mask = np.clip(1.2 * (1.0 - falloff), 0, 1)
+    lifted = np.clip(gray + 28, 0, 255)
+    # Dark feature pixels stay dark; mid-tone skin opens up.
+    keep = np.clip((gray - 70) / 80, 0, 1)
+    mixed = gray * (1 - mask * keep) + lifted * (mask * keep)
+    return np.where(subject, mixed, gray)
+
+
+def to_ascii(gray: np.ndarray, alpha: np.ndarray, cols: int = COLS, rows: int = ROWS) -> list[str]:
+    small = cv2.resize(gray, (cols, rows), interpolation=cv2.INTER_AREA)
+    small_a = cv2.resize(alpha, (cols, rows), interpolation=cv2.INTER_AREA)
     last = len(RAMP) - 1
     lines = []
     for y in range(rows):
         chars = []
         for x in range(cols):
-            # Dark pixels become dense glyphs so the portrait reads on white.
-            idx = round((255 - px[x, y]) / 255 * last)
-            chars.append(RAMP[idx])
+            if small_a[y, x] < 30:
+                chars.append(" ")
+                continue
+            idx = int(round((255 - int(small[y, x])) / 255 * last))
+            chars.append(RAMP[max(0, min(last, idx))])
         lines.append("".join(chars))
-    return _trim_blank_columns(lines)
+    return _trim_blank_edges(lines)
 
 
-def _trim_blank_columns(lines: list[str]) -> list[str]:
+def _trim_blank_edges(lines: list[str]) -> list[str]:
+    if not lines:
+        return lines
+    while lines and not lines[0].strip():
+        lines.pop(0)
+    while lines and not lines[-1].strip():
+        lines.pop()
     if not lines:
         return lines
     width = len(lines[0])
@@ -152,7 +150,8 @@ def _trim_blank_columns(lines: list[str]) -> list[str]:
 def portrait_lines(path: str | None = None) -> list[str]:
     photo = load_photo(path)
     cut = crop_head_shoulders(cut_background(photo))
-    return to_ascii(to_gray(cut))
+    gray, alpha = prepare_gray(cut)
+    return to_ascii(gray, alpha)
 
 
 def main(argv: list[str]) -> int:

@@ -9,7 +9,8 @@ scripts, not the SVGs.
 
 - **`gen_portrait.py`** — downloads or opens a photo, crops to head and
   shoulders, and prints the ASCII portrait. The source photo is not committed.
-  Background removal uses `rembg` when it is installed.
+  The person is segmented with `rembg`, then CLAHE, gamma, and edge
+  emphasis keep the face readable.
 - **`gen_profile.py`** — writes `assets/profile.svg` and
   `assets/dark/profile.svg` from that portrait plus the facts already on the
   profile.
@@ -17,7 +18,7 @@ scripts, not the SVGs.
 ## regenerate locally
 
 ```bash
-pip install pillow rembg onnxruntime
+pip install pillow numpy opencv-python-headless rembg onnxruntime
 python3 scripts/gen_profile.py
 # or pass a local photo:
 python3 scripts/gen_profile.py /path/to/photo.jpg

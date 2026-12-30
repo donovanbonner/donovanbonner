@@ -1,54 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500" font-family="ui-monospace,'SF Mono','JetBrains Mono','Cascadia Code','Fira Code',Menlo,Consolas,monospace" fill="none">
-  <rect width="900" height="500" rx="14" fill="#0d1117"/>
-  <rect x="1" y="1" width="898" height="498" rx="13" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="688" viewBox="0 0 980 688" font-family="ui-monospace,'SF Mono','JetBrains Mono','Cascadia Code','Fira Code',Menlo,Consolas,monospace" fill="none">
+  <rect width="980" height="688" rx="14" fill="#0d1117"/>
+  <rect x="1" y="1" width="978" height="686" rx="13" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
   <circle cx="28" cy="26" r="5" fill="none" stroke="#8b949e" stroke-opacity="0.7"/>
   <circle cx="46" cy="26" r="5" fill="none" stroke="#8b949e" stroke-opacity="0.7"/>
   <circle cx="64" cy="26" r="5" fill="none" stroke="#8b949e" stroke-opacity="0.7"/>
-  <text x="876" y="30" text-anchor="end" font-size="12" fill="#8b949e">~/donovanbonner</text>
-  <line x1="18" y1="44" x2="882" y2="44" stroke="#30363d" stroke-width="1"/>
-  <text x="20" y="70" font-size="12.5" fill="#f0f6fc" xml:space="preserve" style="white-space:pre">
-    <tspan x="20" y="70.0">                              ..:::...                 </tspan>
-    <tspan x="20" y="85.5">                           -=+**####**+=:              </tspan>
-    <tspan x="20" y="101.0">                         =#%%%%##%%%%%%%#+             </tspan>
-    <tspan x="20" y="116.5">                        -*=--=*%%%%%%%%%%%#=           </tspan>
-    <tspan x="20" y="132.0">                       :*++*+:=+@@@@@@@@%#%%=.         </tspan>
-    <tspan x="20" y="147.5">                       %%%@@@**+%@@@@@@@@@@@%+:        </tspan>
-    <tspan x="20" y="163.0">                      =@@@@@@@%#@@@@@%%##**#@@-        </tspan>
-    <tspan x="20" y="178.5">                     .@@@@@@@@@@@@@@%**%#=+*%*.        </tspan>
-    <tspan x="20" y="194.0">                      =%@@@@@@@@@@@#-=*=-.-%+          </tspan>
-    <tspan x="20" y="209.5">                       -@@@@@@@@@@%%=.:::  =-          </tspan>
-    <tspan x="20" y="225.0">                     -#%@@@@%@@@@@%@#=--++==*          </tspan>
-    <tspan x="20" y="240.5">                    -*#%@@@@%@@@@@%#*=-:-+**%          </tspan>
-    <tspan x="20" y="256.0">                   :***#@@@@%%@@@@@%#***+==*+          </tspan>
-    <tspan x="20" y="271.5">                   =##%#*%@@@%@@@@@@%##****=           </tspan>
-    <tspan x="20" y="287.0">                 .:*##@%%%%%@%%@@@@@@%#****#+:         </tspan>
-    <tspan x="20" y="302.5">              :-=++#%%@%@@@%@%%%@@@@@@@@%%%@%#=.       </tspan>
-    <tspan x="20" y="318.0">          .:-=++***#%@@@@@@@@%##%%@@@%@@@@@@@%%#+-.    </tspan>
-    <tspan x="20" y="333.5">      .:-=+++++***###%@@@%@@@%####%@%%%@@@@@@@@%%%#-   </tspan>
-    <tspan x="20" y="349.0">    .==++++*****####%%%@@@@@@@**####%@#@@@@@@@@@@%#%#-.</tspan>
-    <tspan x="20" y="364.5">   :*+***********####%%@@@@@@@%##**#%@#@@@@@@@@@%%%##%-</tspan>
-    <tspan x="20" y="380.0">  :+**#####*############%%@@@@@#%@@@@%#@@@@@@@%%%%#%+. </tspan>
-    <tspan x="20" y="395.5"> :*+*%%@%%##############%%@@@@@@%#%@@#%@@@@%%###*###=  </tspan>
-    <tspan x="20" y="411.0">:***#%%%@@%############%%%%@@@@@@@%##*@@@@%%####%%###: </tspan>
-    <tspan x="20" y="426.5">***##%%%@%%%%%%%%%%%%%%%%%%%@@@@@@@@%#@@@%##%%@@%%%#%= </tspan>
+  <text x="956" y="30" text-anchor="end" font-size="12" fill="#8b949e">~/donovanbonner</text>
+  <line x1="18" y1="44" x2="962" y2="44" stroke="#30363d" stroke-width="1"/>
+  <text x="20" y="70" font-size="14.5" fill="#f0f6fc" xml:space="preserve" style="white-space:pre">
+    <tspan x="20" y="70">                           :----====--                  </tspan>
+    <tspan x="20" y="86">                         -=----=====+==-                </tspan>
+    <tspan x="20" y="102">                        ========+++++++=-               </tspan>
+    <tspan x="20" y="118">                       ======++++++**++++-              </tspan>
+    <tspan x="20" y="134">                      :+=++++++++********+-             </tspan>
+    <tspan x="20" y="150">                      +=-..:=*+++**#***++==-            </tspan>
+    <tspan x="20" y="166">                     :-::::--=**##**+******+-           </tspan>
+    <tspan x="20" y="182">                     =-----=:==#***+++*+*+++-:          </tspan>
+    <tspan x="20" y="198">                     +======:+-#+++**+=+***+=:          </tspan>
+    <tspan x="20" y="214">                    -++++++*-*-#***++*#######-:         </tspan>
+    <tspan x="20" y="230">                    -*********=#*+*#%#*+++*#%*:         </tspan>
+    <tspan x="20" y="246">                   =*######%*****%##===+:::+%#:         </tspan>
+    <tspan x="20" y="262">                   =####%%%#####%%#-:-+=+:==%*          </tspan>
+    <tspan x="20" y="278">                   =###%%%%%%%%%%#*+=#*+==**#:          </tspan>
+    <tspan x="20" y="294">                    ###%%%%%%%%#*++-==+--.*#-           </tspan>
+    <tspan x="20" y="310">                     +*#%%%%%%%#*==::-:.. =#            </tspan>
+    <tspan x="20" y="326">                     -+**%%%%%%##=*=..... :+:           </tspan>
+    <tspan x="20" y="342">                   :=+++#%%%%#%#*+*+...::  =-           </tspan>
+    <tspan x="20" y="358">                   =-**#%#+###%#*+*=:.:++++*=           </tspan>
+    <tspan x="20" y="374">                  --=*#%%%*##%#**+=::..=+*+**           </tspan>
+    <tspan x="20" y="390">                 .-===*%%%*#*#%**=-::....==#*           </tspan>
+    <tspan x="20" y="406">                 --===*%%#*=##%***--::-=++*#+           </tspan>
+    <tspan x="20" y="422">                 =++=++%%#*=**%#**+=-+*+=-=#            </tspan>
+    <tspan x="20" y="438">                 =-++=+%##*=**%###+===+===--            </tspan>
+    <tspan x="20" y="454">                :===*+:+%**+**####+==-===++             </tspan>
+    <tspan x="20" y="470">                :=+=#*+#*=***+*####*+-----=+:           </tspan>
+    <tspan x="20" y="486">              :-===+**#%%=**==+*#####+--::+++:          </tspan>
+    <tspan x="20" y="502">            :-::-*+*+*#%%#**=++*#**###*+++**++:         </tspan>
+    <tspan x="20" y="518">          :=-----+**+**%%##*--++*****#%%###**==-        </tspan>
+    <tspan x="20" y="534">        :---------****#####*---++**#**%%%%##**=-=:      </tspan>
+    <tspan x="20" y="550">      :--:--------+**#%#%##*-----=+*=*%%%%#**+*=---     </tspan>
+    <tspan x="20" y="566">    --::------=---=+###*%%%*-:---=+++#%%%%##**+*+=+=    </tspan>
+    <tspan x="20" y="582">  :++===-----=======####%%%*=:--=++=#*%%%%##***+****=   </tspan>
+    <tspan x="20" y="598"> =+++=--===+=++=====+##%%%%*+::--=-=%*##%%%###*+*****+  </tspan>
+    <tspan x="20" y="614">=*=**++*******+======*##*#%**:::::-+#*##%%%%%##**#*+*+=.</tspan>
   </text>
-  <text x="478" y="74" font-size="13" fill="#f0f6fc" xml:space="preserve" style="white-space:pre">
-    <tspan x="478" y="74" font-weight="700">donovanbonner</tspan>
-    <tspan x="478" y="95" fill="#8b949e">————————————————————————————————————————————————————</tspan>
-    <tspan x="478" y="120"><tspan fill="#6e7681">. </tspan><tspan font-weight="700">Role</tspan><tspan fill="#6e7681"> ················· </tspan><tspan>full-stack software engineer</tspan></tspan>
-    <tspan x="478" y="141"><tspan fill="#6e7681">. </tspan><tspan font-weight="700">Location</tspan><tspan fill="#6e7681"> ······························ </tspan><tspan>Atlanta, GA</tspan></tspan>
-    <tspan x="478" y="162"><tspan fill="#6e7681">. </tspan><tspan font-weight="700">Building</tspan><tspan fill="#6e7681"> ··············· </tspan><tspan>Swift-native consumer apps</tspan></tspan>
-    <tspan x="478" y="183">                                         on the side</tspan>
-    <tspan x="478" y="204"><tspan fill="#6e7681">. </tspan><tspan font-weight="700">Now</tspan><tspan fill="#6e7681"> ······················ </tspan><tspan>something new in stealth</tspan></tspan>
-    <tspan x="478" y="225"><tspan fill="#6e7681">. </tspan><tspan font-weight="700">Focus</tspan><tspan fill="#6e7681"> ················· </tspan><tspan>ML, clean systems, shipping</tspan></tspan>
-    <tspan x="478" y="254" fill="#8b949e">— stack ————————————————————————————————————————————</tspan>
-    <tspan x="478" y="275"><tspan fill="#6e7681">. </tspan><tspan font-weight="700">Languages</tspan><tspan fill="#6e7681"> ··············· </tspan><tspan>Swift, TypeScript, Python</tspan></tspan>
-    <tspan x="478" y="296" fill="#8b949e">                                       Java, C#, C++</tspan>
-    <tspan x="478" y="325" fill="#8b949e">— contact ——————————————————————————————————————————</tspan>
-    <tspan x="478" y="346"><tspan fill="#6e7681">. </tspan><tspan font-weight="700">LinkedIn</tspan><tspan fill="#6e7681"> ··········· </tspan><tspan>linkedin.com/in/donovanbonner1</tspan></tspan>
-    <tspan x="478" y="367"><tspan fill="#6e7681">. </tspan><tspan font-weight="700">X</tspan><tspan fill="#6e7681"> ···························· </tspan><tspan>x.com/donovanbonnerr</tspan></tspan>
-    <tspan x="478" y="388"><tspan fill="#6e7681">. </tspan><tspan font-weight="700">Email</tspan><tspan fill="#6e7681"> ··················· </tspan><tspan>donovanbonner11@gmail.com</tspan></tspan>
+  <text x="530" y="82" font-size="13" fill="#f0f6fc" xml:space="preserve" style="white-space:pre">
+    <tspan x="530" y="82" font-weight="700">donovanbonner</tspan>
+    <tspan x="530" y="104" fill="#8b949e">————————————————————————————————————————————————————</tspan>
+    <tspan x="530" y="130"><tspan fill="#6e7681">. </tspan><tspan font-weight="700">Role</tspan><tspan fill="#6e7681"> ················· </tspan><tspan>full-stack software engineer</tspan></tspan>
+    <tspan x="530" y="152"><tspan fill="#6e7681">. </tspan><tspan font-weight="700">Location</tspan><tspan fill="#6e7681"> ······························ </tspan><tspan>Atlanta, GA</tspan></tspan>
+    <tspan x="530" y="174"><tspan fill="#6e7681">. </tspan><tspan font-weight="700">Building</tspan><tspan fill="#6e7681"> ··············· </tspan><tspan>Swift-native consumer apps</tspan></tspan>
+    <tspan x="530" y="196">                                         on the side</tspan>
+    <tspan x="530" y="218"><tspan fill="#6e7681">. </tspan><tspan font-weight="700">Now</tspan><tspan fill="#6e7681"> ······················ </tspan><tspan>something new in stealth</tspan></tspan>
+    <tspan x="530" y="240"><tspan fill="#6e7681">. </tspan><tspan font-weight="700">Focus</tspan><tspan fill="#6e7681"> ················· </tspan><tspan>ML, clean systems, shipping</tspan></tspan>
+    <tspan x="530" y="270" fill="#8b949e">— stack ————————————————————————————————————————————</tspan>
+    <tspan x="530" y="292"><tspan fill="#6e7681">. </tspan><tspan font-weight="700">Languages</tspan><tspan fill="#6e7681"> ··············· </tspan><tspan>Swift, TypeScript, Python</tspan></tspan>
+    <tspan x="530" y="314" fill="#8b949e">                                       Java, C#, C++</tspan>
+    <tspan x="530" y="344" fill="#8b949e">— contact ——————————————————————————————————————————</tspan>
+    <tspan x="530" y="366"><tspan fill="#6e7681">. </tspan><tspan font-weight="700">LinkedIn</tspan><tspan fill="#6e7681"> ··········· </tspan><tspan>linkedin.com/in/donovanbonner1</tspan></tspan>
+    <tspan x="530" y="388"><tspan fill="#6e7681">. </tspan><tspan font-weight="700">X</tspan><tspan fill="#6e7681"> ···························· </tspan><tspan>x.com/donovanbonnerr</tspan></tspan>
+    <tspan x="530" y="410"><tspan fill="#6e7681">. </tspan><tspan font-weight="700">Email</tspan><tspan fill="#6e7681"> ··················· </tspan><tspan>donovanbonner11@gmail.com</tspan></tspan>
   </text>
-  <line x1="18" y1="454" x2="882" y2="454" stroke="#30363d" stroke-width="1"/>
-  <text x="24" y="474" font-size="13" fill="#8b949e"><tspan fill="#f0f6fc" font-weight="700">$ </tspan>building something new in stealth<tspan fill="#f0f6fc"> █<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1.05s" repeatCount="indefinite"/></tspan></text>
+  <line x1="18" y1="642" x2="962" y2="642" stroke="#30363d" stroke-width="1"/>
+  <text x="24" y="662" font-size="13" fill="#8b949e"><tspan fill="#f0f6fc" font-weight="700">$ </tspan>building something new in stealth<tspan fill="#f0f6fc"> █<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.5;0.5;1" dur="1.05s" repeatCount="indefinite"/></tspan></text>
 </svg>
