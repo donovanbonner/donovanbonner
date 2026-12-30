@@ -1,19 +1,24 @@
 # profile asset generators
 
-Hand-authored SVG banners for the profile README (monochrome terminal
-aesthetic, dark/light via `prefers-color-scheme`). Everything under `assets/`
-is generated — edit these scripts, not the SVGs.
+The profile README is a single neofetch-style SVG card: an ASCII portrait on
+the left and a spec sheet on the right. Light and dark variants swap through
+`prefers-color-scheme`. Everything under `assets/` is generated — edit these
+scripts, not the SVGs.
 
 ## scripts
 
-- **`gen_svgs.py`** — header, section labels, whoami, the "building in stealth"
-  teaser, and footer. Pure/static; no network.
-
-Light variants are authored with dark ink; dark variants are derived by a
-color swap, so the two never drift.
+- **`gen_portrait.py`** — downloads or opens a photo, crops to head and
+  shoulders, and prints the ASCII portrait. The source photo is not committed.
+  Background removal uses `rembg` when it is installed.
+- **`gen_profile.py`** — writes `assets/profile.svg` and
+  `assets/dark/profile.svg` from that portrait plus the facts already on the
+  profile.
 
 ## regenerate locally
 
 ```bash
-python3 scripts/gen_svgs.py
+pip install pillow rembg onnxruntime
+python3 scripts/gen_profile.py
+# or pass a local photo:
+python3 scripts/gen_profile.py /path/to/photo.jpg
 ```
