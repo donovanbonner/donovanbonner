@@ -1,16 +1,14 @@
 # profile asset generators
 
-Hand-authored SVG banners for the profile README (monochrome terminal
-aesthetic, dark/light via `prefers-color-scheme`). Everything under `assets/`
-is generated — edit these scripts, not the SVGs.
+The profile README opens with a one-line thesis, then a single system-map
+card. Light and dark SVGs are generated — edit the script, not the SVGs.
 
 ## scripts
 
-- **`gen_svgs.py`** — header, section labels, whoami, the "building in stealth"
-  teaser, and footer. Pure/static; no network.
+- **`gen_svgs.py`** — writes `assets/card.svg` and `assets/dark/card.svg`.
+  One layout draws both themes. Pure/static; no network.
 
-Light variants are authored with dark ink; dark variants are derived by a
-color swap, so the two never drift.
+The thesis line lives in `README.md` so it can be edited without regenerating.
 
 ## regenerate locally
 

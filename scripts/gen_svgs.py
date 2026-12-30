@@ -1,134 +1,240 @@
 #!/usr/bin/env python3
-"""Generate the profile README SVG banners (light + dark) for donovanbonner.
+"""Generate the profile README system-map card (light + dark).
 
-Design language: strict monochrome terminal aesthetic, transparent background.
-Light variants use dark ink (#0d1117) on the page's white background; dark
-variants swap to near-white ink (#f0f6fc). Backgrounds stay transparent so a
-single <picture> theme flip is all that's needed.
+One layout function draws both themes, so light and dark never drift.
+The thesis line lives in README.md so it can be edited without regenerating.
 """
+from __future__ import annotations
+
 import os
 
-# Resolve the assets dir whether run from the scratchpad (./donovanbonner/assets)
-# or from the repo (../assets when this file lives in scripts/).
 HERE = os.path.dirname(os.path.abspath(__file__))
-for _c in (os.path.join(HERE, "donovanbonner", "assets"),
-           os.path.join(os.path.dirname(HERE), "assets")):
-    if os.path.isdir(_c):
-        LIGHT = _c
-        break
-else:
-    LIGHT = os.path.join(HERE, "assets")
-    os.makedirs(LIGHT, exist_ok=True)
-DARK = os.path.join(LIGHT, "dark")
-os.makedirs(DARK, exist_ok=True)
+ASSETS = os.path.join(os.path.dirname(HERE), "assets")
+DARK_DIR = os.path.join(ASSETS, "dark")
 
-# --- palette (light) -------------------------------------------------------
-INK = "#0d1117"      # near-black
-MUTED = "#57606a"    # gray
-DARK_INK = "#f0f6fc"
-DARK_MUTED = "#8b949e"
+SANS = (
+    "ui-sans-serif,system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif"
+)
+MONO = (
+    "ui-monospace,'SF Mono','JetBrains Mono','Cascadia Code',"
+    "'Fira Code',Menlo,Consolas,monospace"
+)
 
-FONT = ("ui-monospace,'SF Mono','JetBrains Mono','Cascadia Code',"
-        "'Fira Code',Menlo,Consolas,monospace")
-
-
-def cursor(size=None):
-    return (f'<tspan fill="{INK}">█'
-            f'<animate attributeName="opacity" values="1;1;0;0" '
-            f'keyTimes="0;0.5;0.5;1" dur="1.05s" repeatCount="indefinite"/>'
-            f'</tspan>')
-
-
-def wrap(viewbox, body):
-    w, h = viewbox
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" '
-            f'viewBox="0 0 {w} {h}" width="{w}" height="{h}" '
-            f'font-family="{FONT}" fill="none">\n{body}\n</svg>\n')
-
-
-def prompt(txt, cmd):
-    """'$ cmd' — $ in ink, command in muted."""
-    return f'<tspan fill="{INK}" font-weight="700">{txt} </tspan><tspan fill="{MUTED}">{cmd}</tspan>'
-
-
-def line(text, y, cont=False):
-    """A '> ' output line (ink) or an indented continuation line."""
-    lead = f'<tspan fill="{MUTED}">&gt;&#160;</tspan>' if not cont else '<tspan>&#160;&#160;</tspan>'
-    return f'  <text x="30" y="{y}" font-size="16" fill="{INK}">{lead}{text}</text>'
-
-
-# --- header ----------------------------------------------------------------
-def header():
-    body = f'''  <rect x="1" y="1" width="818" height="186" rx="11" fill="none" stroke="{INK}" stroke-opacity="0.22" stroke-width="1.5"/>
-  <circle cx="30" cy="30" r="5.5" fill="none" stroke="{INK}" stroke-opacity="0.45"/>
-  <circle cx="50" cy="30" r="5.5" fill="none" stroke="{INK}" stroke-opacity="0.45"/>
-  <circle cx="70" cy="30" r="5.5" fill="none" stroke="{INK}" stroke-opacity="0.45"/>
-  <text x="792" y="35" text-anchor="end" font-size="13" fill="{MUTED}" letter-spacing="0.5">~/donovanbonner — zsh</text>
-  <line x1="20" y1="52" x2="800" y2="52" stroke="{INK}" stroke-opacity="0.12" stroke-width="1"/>
-  <text x="40" y="118" font-size="46" font-weight="700" letter-spacing="6" fill="{INK}">DONOVAN BONNER</text>
-  <text x="42" y="156" font-size="16" fill="{MUTED}"><tspan fill="{INK}" font-weight="700">$ </tspan>full-stack software engineer &#183; atlanta, ga&#160;{cursor()}</text>'''
-    return wrap((820, 188), body)
-
-
-# --- section label ---------------------------------------------------------
-def section(num, name):
-    body = f'''  <rect x="4" y="13" width="10" height="10" fill="{INK}"/>
-  <text x="26" y="27" font-size="15" letter-spacing="1"><tspan fill="{INK}" font-weight="700">{num}</tspan><tspan fill="{MUTED}">&#160;&#160;—&#160;&#160;{name}</tspan></text>
-  <line x1="190" y1="19" x2="816" y2="19" stroke="{INK}" stroke-opacity="0.16" stroke-width="1"/>'''
-    return wrap((820, 42), body)
-
-
-# --- whoami card -----------------------------------------------------------
-def whoami():
-    lines = "\n".join([
-        line("full-stack engineer — i build because i can't not.", 96),
-        line("shipping swift-native consumer apps on the side,", 128),
-        line("chasing that premium, it-just-feels-right polish.", 154, cont=True),
-        line("deep focus over breadth: a few hard things, done right.", 190),
-        line(f'production experience that reached real users.&#160;{cursor()}', 222),
-    ])
-    body = f'''  <rect x="1" y="1" width="818" height="252" rx="11" fill="none" stroke="{INK}" stroke-opacity="0.22" stroke-width="1.5"/>
-  <text x="30" y="50" font-size="16">{prompt("$", "whoami")}</text>
-{lines}'''
-    return wrap((820, 254), body)
-
-
-# --- "building something new" teaser --------------------------------------
-def building():
-    body = f'''  <circle cx="12" cy="21" r="4.5" fill="{INK}">
-    <animate attributeName="fill-opacity" values="1;0.25;1" dur="1.6s" repeatCount="indefinite"/>
-  </circle>
-  <text x="30" y="26" font-size="15"><tspan fill="{INK}" font-weight="700">building something new</tspan><tspan fill="{MUTED}"> in stealth — swift-native, consumer. more when it's ready.&#160;</tspan>{cursor()}</text>'''
-    return wrap((820, 42), body)
-
-
-# --- footer ----------------------------------------------------------------
-def footer():
-    body = f'''  <line x1="4" y1="16" x2="816" y2="16" stroke="{INK}" stroke-opacity="0.14" stroke-width="1"/>
-  <text x="410" y="48" text-anchor="middle" font-size="13" fill="{MUTED}"><tspan fill="{INK}" font-weight="700">$ </tspan>open to good people and hard problems — reach out ↑&#160;{cursor()}</text>'''
-    return wrap((820, 66), body)
-
-
-ASSETS = {
-    "header.svg": header(),
-    "s01.svg": section("01", "whoami"),
-    "whoami.svg": whoami(),
-    "s02.svg": section("02", "the work"),
-    "building.svg": building(),
-    "footer.svg": footer(),
+# Cool graphite plate. Accent is a deep ink-teal, used on the stack rail
+# and the stealth mark so the card stays quiet.
+THEMES = {
+    "light": {
+        "page": "#ffffff",
+        "card": "#f4f6f8",
+        "stroke": "#d0d7de",
+        "ink": "#1f2328",
+        "muted": "#59636e",
+        "rail": "#0f5c6b",
+        "layer": "#ffffff",
+        "layer_stroke": "#d8dee4",
+        "split": "#d0d7de",
+    },
+    "dark": {
+        "page": "#0d1117",
+        "card": "#161b22",
+        "stroke": "#30363d",
+        "ink": "#e6edf3",
+        "muted": "#9198a1",
+        "rail": "#3d9aaa",
+        "layer": "#0d1117",
+        "layer_stroke": "#30363d",
+        "split": "#30363d",
+    },
 }
 
+W, H = 880, 512
 
-def to_dark(svg):
-    return svg.replace(INK, DARK_INK).replace(MUTED, DARK_MUTED)
+LAYERS = (
+    ("SwiftUI", "app layer"),
+    ("Pure Swift core", "domain rules · Foundation only"),
+    ("Data layer", "behind protocols"),
+    ("Supabase / Postgres", "row-level security · SQL tests"),
+)
+
+LANGUAGES = ("Swift", "TypeScript", "Python", "Java", "C#", "C++")
 
 
-for name, svg in ASSETS.items():
-    with open(os.path.join(LIGHT, name), "w") as f:
-        f.write(svg)
-    with open(os.path.join(DARK, name), "w") as f:
-        f.write(to_dark(svg))
+def esc(text: str) -> str:
+    return (
+        text.replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+    )
 
-print("wrote", len(ASSETS), "light +", len(ASSETS), "dark svgs")
-for n in ASSETS:
-    print("  ", n)
+
+def card(theme_name: str) -> str:
+    t = THEMES[theme_name]
+    parts: list[str] = []
+
+    def add(fragment: str) -> None:
+        parts.append(fragment)
+
+    add(
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" '
+        f'viewBox="0 0 {W} {H}" role="img" aria-labelledby="title desc">'
+    )
+    add('<title id="title">Donovan Bonner — system map</title>')
+    add(
+        "<desc id=\"desc\">Full-stack software engineer in Atlanta, GA. "
+        "Building something new in stealth, and Swift-native consumer apps "
+        "on the side. The stealth iOS app is a SwiftUI app layer over a "
+        "pure-Swift core with Foundation-only domain rules, a data layer "
+        "behind protocols, and Supabase/Postgres with row-level security "
+        "and SQL tests, covered by about 540 unit tests. Languages: Swift, "
+        "TypeScript, Python, Java, C#, C++. Into ML, clean systems, and "
+        "shipping.</desc>"
+    )
+    add(f'<rect width="{W}" height="{H}" rx="18" fill="{t["page"]}"/>')
+    add(
+        f'<rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="17" '
+        f'fill="{t["card"]}" stroke="{t["stroke"]}" stroke-width="2"/>'
+    )
+
+    # Left column: identity
+    lx = 40
+    add(
+        f'<text x="{lx}" y="58" fill="{t["ink"]}" font-family="{SANS}" '
+        f'font-size="26" font-weight="700" letter-spacing="-0.4">'
+        f"Donovan Bonner</text>"
+    )
+    add(
+        f'<text x="{lx}" y="86" fill="{t["muted"]}" font-family="{SANS}" '
+        f'font-size="14">Full-stack software engineer</text>'
+    )
+    add(
+        f'<text x="{lx}" y="108" fill="{t["muted"]}" font-family="{MONO}" '
+        f'font-size="13">Atlanta, GA</text>'
+    )
+
+    add(
+        f'<circle cx="{lx + 5}" cy="148" r="4.5" fill="{t["rail"]}"/>'
+    )
+    add(
+        f'<text x="{lx + 18}" y="153" fill="{t["ink"]}" font-family="{SANS}" '
+        f'font-size="13.5" font-weight="650">Building something new in stealth</text>'
+    )
+    add(
+        f'<text x="{lx}" y="184" fill="{t["muted"]}" font-family="{SANS}" '
+        f'font-size="13">Swift-native consumer apps,</text>'
+    )
+    add(
+        f'<text x="{lx}" y="202" fill="{t["muted"]}" font-family="{SANS}" '
+        f'font-size="13">on the side.</text>'
+    )
+
+    add(
+        f'<text x="{lx}" y="268" fill="{t["rail"]}" font-family="{MONO}" '
+        f'font-size="11" font-weight="650" letter-spacing="1.5">FOCUS</text>'
+    )
+    add(
+        f'<text x="{lx}" y="292" fill="{t["ink"]}" font-family="{SANS}" '
+        f'font-size="14">ML</text>'
+    )
+    add(
+        f'<text x="{lx}" y="314" fill="{t["ink"]}" font-family="{SANS}" '
+        f'font-size="14">Clean systems</text>'
+    )
+    add(
+        f'<text x="{lx}" y="336" fill="{t["ink"]}" font-family="{SANS}" '
+        f'font-size="14">Shipping</text>'
+    )
+
+    add(
+        f'<text x="{lx}" y="380" fill="{t["rail"]}" font-family="{MONO}" '
+        f'font-size="11" font-weight="650" letter-spacing="1.5">'
+        f"LANGUAGES</text>"
+    )
+    lang_y = 404
+    for i, lang in enumerate(LANGUAGES):
+        col = i % 2
+        row = i // 2
+        add(
+            f'<text x="{lx + col * 118}" y="{lang_y + row * 24}" '
+            f'fill="{t["ink"]}" font-family="{SANS}" font-size="14">'
+            f"{esc(lang)}</text>"
+        )
+
+    # Split
+    add(
+        f'<line x1="300" y1="36" x2="300" y2="{H - 36}" '
+        f'stroke="{t["split"]}" stroke-width="1"/>'
+    )
+
+    # Right column: architecture stack
+    rx = 332
+    add(
+        f'<text x="{rx}" y="52" fill="{t["rail"]}" font-family="{MONO}" '
+        f'font-size="12" font-weight="650" letter-spacing="1.6">'
+        f"HOW THE APP IS BUILT</text>"
+    )
+    add(
+        f'<text x="{W - 40}" y="52" fill="{t["muted"]}" font-family="{MONO}" '
+        f'font-size="12" text-anchor="end">stealth iOS</text>'
+    )
+
+    layer_x = rx
+    layer_w = W - 40 - rx
+    layer_h = 72
+    gap = 14
+    first_y = 76
+    rail_x = rx + 22
+
+    rail_top = first_y + 16
+    rail_bot = first_y + 3 * (layer_h + gap) + layer_h - 16
+    add(
+        f'<line x1="{rail_x}" y1="{rail_top}" x2="{rail_x}" y2="{rail_bot}" '
+        f'stroke="{t["rail"]}" stroke-opacity="0.4" stroke-width="2"/>'
+    )
+
+    for i, (name, detail) in enumerate(LAYERS):
+        y = first_y + i * (layer_h + gap)
+        add(
+            f'<rect x="{layer_x}" y="{y}" width="{layer_w}" height="{layer_h}" '
+            f'rx="10" fill="{t["layer"]}" stroke="{t["layer_stroke"]}" '
+            f'stroke-width="1"/>'
+        )
+        cy = y + layer_h / 2
+        add(
+            f'<circle cx="{rail_x}" cy="{cy}" r="5.5" fill="{t["layer"]}" '
+            f'stroke="{t["rail"]}" stroke-width="2"/>'
+        )
+        add(
+            f'<text x="{rx + 44}" y="{cy + 5}" fill="{t["ink"]}" '
+            f'font-family="{SANS}" font-size="16" font-weight="650">'
+            f"{esc(name)}</text>"
+        )
+        add(
+            f'<text x="{W - 56}" y="{cy + 5}" fill="{t["muted"]}" '
+            f'font-family="{MONO}" font-size="12.5" text-anchor="end">'
+            f"{esc(detail)}</text>"
+        )
+
+    tests_y = first_y + 4 * (layer_h + gap) + 6
+    add(
+        f'<text x="{rx}" y="{tests_y}" fill="{t["ink"]}" font-family="{SANS}" '
+        f'font-size="14" font-weight="600">About 540 unit tests</text>'
+    )
+
+    add("</svg>\n")
+    return "\n".join(parts)
+
+
+def write_assets() -> None:
+    os.makedirs(DARK_DIR, exist_ok=True)
+    light_path = os.path.join(ASSETS, "card.svg")
+    dark_path = os.path.join(DARK_DIR, "card.svg")
+    with open(light_path, "w", encoding="utf-8") as f:
+        f.write(card("light"))
+    with open(dark_path, "w", encoding="utf-8") as f:
+        f.write(card("dark"))
+    print("wrote", light_path)
+    print("wrote", dark_path)
+
+
+if __name__ == "__main__":
+    write_assets()

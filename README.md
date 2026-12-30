@@ -1,6 +1,8 @@
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/header.svg"/><img src="assets/header.svg" alt="Donovan Bonner — software engineer"/></picture>
+**I build consumer software with clean systems.**
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/card.svg"/><img src="assets/card.svg" alt="Donovan Bonner, full-stack software engineer in Atlanta, GA. Building something new in stealth, and Swift-native consumer apps on the side. The stealth iOS app is a SwiftUI app layer over a pure-Swift core with Foundation-only domain rules, a data layer behind protocols, and Supabase/Postgres with row-level security and SQL tests, covered by about 540 unit tests."/></picture>
 
 <a href="https://linkedin.com/in/donovanbonner1"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/LINKEDIN-0d1117?style=flat-square&logo=linkedin&logoColor=ffffff"/><img src="https://img.shields.io/badge/LINKEDIN-ffffff?style=flat-square&logo=linkedin&logoColor=000000" alt="LinkedIn"/></picture></a>
 <a href="https://x.com/donovanbonnerr"><picture><source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/X-0d1117?style=flat-square&logo=x&logoColor=ffffff"/><img src="https://img.shields.io/badge/X-ffffff?style=flat-square&logo=x&logoColor=000000" alt="X"/></picture></a>
@@ -8,12 +10,4 @@
 
 </div>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/s01.svg"/><img src="assets/s01.svg" alt="01 — whoami"/></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/whoami.svg"/><img src="assets/whoami.svg" alt="Full-stack software engineer in Atlanta, GA, building Swift-native consumer apps on the side."/></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/s02.svg"/><img src="assets/s02.svg" alt="02 — the work"/></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/building.svg"/><img src="assets/building.svg" alt="Building something new in stealth — swift-native, consumer; more when it's ready."/></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/dark/footer.svg"/><img src="assets/footer.svg" alt="thanks for scrolling"/></picture>
-
-<!-- one responsive picture per visual; light/dark handled via prefers-color-scheme -->
+<!-- one responsive picture for the system map; light/dark via prefers-color-scheme -->
