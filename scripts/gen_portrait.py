@@ -24,8 +24,10 @@ PHOTO_URL = (
 COLS = 60
 ROWS = 36
 RAMP = " .:-=+*#%@"
-# Keep the beanie, headphones, face, and the top of the jacket.
-HEAD_SHOULDERS = 0.56
+# Tighter than a full head-and-shoulders crop so the face gets more of the grid.
+HEAD_SHOULDERS = 0.50
+# >1 keeps mid-tone skin lighter so eyes and mouth stay darker than the cheeks.
+MAP_GAMMA = 1.25
 
 
 def download_photo(dest: str) -> str:
@@ -72,43 +74,46 @@ def crop_head_shoulders(im: Image.Image) -> Image.Image:
     return im.crop(box)
 
 
+def face_mask(height: int, width: int) -> np.ndarray:
+    """Soft ellipse over the face, ear, and headphone edge."""
+    yy, xx = np.mgrid[0:height, 0:width]
+    cx, cy, rx, ry = width * 0.63, height * 0.40, width * 0.23, height * 0.32
+    falloff = ((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2
+    return np.clip(1.2 * (1.0 - falloff), 0, 1)
+
+
 def prepare_gray(im: Image.Image) -> tuple[np.ndarray, np.ndarray]:
-    """Segmented grayscale with CLAHE, gamma, and edge emphasis."""
+    """Segmented grayscale with face CLAHE, unsharp, and edge emphasis."""
     rgba = np.array(im.convert("RGBA"))
     rgb, alpha = rgba[:, :, :3], rgba[:, :, 3]
     subject = alpha > 24
     gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
     gray = np.where(subject, gray, 255).astype(np.uint8)
 
-    clahe = cv2.createCLAHE(clipLimit=2.6, tileGridSize=(6, 6))
-    gray = np.where(subject, clahe.apply(gray), 255).astype(np.uint8)
+    gray = np.where(subject, cv2.createCLAHE(2.0, (8, 8)).apply(gray), 255).astype(np.uint8)
+    mask = face_mask(*gray.shape)
+    face_eq = cv2.createCLAHE(3.2, (4, 4)).apply(gray)
+    blended = gray.astype(np.float32) * (1 - mask) + face_eq.astype(np.float32) * mask
+    gray = np.where(subject, blended, 255).astype(np.uint8)
 
-    # Lift midtones so skin stays lighter than the beanie and jacket.
-    lifted = np.clip((gray / 255.0) ** 0.70 * 255.0 + 8, 0, 255)
+    lifted = np.clip((gray / 255.0) ** 0.82 * 255.0 + 10, 0, 255)
     gray = np.where(subject, lifted, 255).astype(np.uint8)
-    gray = np.where(subject, cv2.bilateralFilter(gray, 5, 40, 40), 255).astype(np.uint8)
 
-    blur = cv2.GaussianBlur(gray, (0, 0), 0.8)
-    edges = cv2.Canny(blur, 28, 90)
+    blur = cv2.GaussianBlur(gray, (0, 0), 1.0)
+    sharp = cv2.addWeighted(gray, 2.7, blur, -1.7, 0)
+    sharpened = gray.astype(np.float32) * (1 - mask) + sharp.astype(np.float32) * mask
+    gray = np.clip(np.where(subject, sharpened, 255), 0, 255).astype(np.uint8)
+
+    edges = cv2.Canny(cv2.GaussianBlur(gray, (0, 0), 0.6), 18, 70)
     edges = cv2.dilate(edges, np.ones((2, 2), np.uint8), iterations=1)
     marked = gray.astype(np.float32)
-    marked = np.where(subject & (edges > 0), np.clip(marked * 0.52 - 4, 0, 255), marked)
-    marked = _lighten_face(marked, subject)
+    strength = 0.38 + 0.32 * mask
+    marked = np.where(subject & (edges > 0), np.clip(marked * (1 - strength) - 8, 0, 255), marked)
+
+    # Lighten face midtones so eyes, nose, lips, and jaw stay darker than skin.
+    mid = np.clip((marked - 80) / 90, 0, 1)
+    marked = marked * (1 - mask * mid * 0.85) + np.clip(marked + 26, 0, 255) * (mask * mid * 0.85)
     return np.where(subject, marked, 255).astype(np.uint8), alpha
-
-
-def _lighten_face(gray: np.ndarray, subject: np.ndarray) -> np.ndarray:
-    """Keep the face mid-tone so eyes, nose, and mouth stay visible."""
-    h, w = gray.shape
-    yy, xx = np.mgrid[0:h, 0:w]
-    cx, cy, rx, ry = w * 0.62, h * 0.38, w * 0.22, h * 0.28
-    falloff = ((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2
-    mask = np.clip(1.2 * (1.0 - falloff), 0, 1)
-    lifted = np.clip(gray + 28, 0, 255)
-    # Dark feature pixels stay dark; mid-tone skin opens up.
-    keep = np.clip((gray - 70) / 80, 0, 1)
-    mixed = gray * (1 - mask * keep) + lifted * (mask * keep)
-    return np.where(subject, mixed, gray)
 
 
 def to_ascii(gray: np.ndarray, alpha: np.ndarray, cols: int = COLS, rows: int = ROWS) -> list[str]:
@@ -122,7 +127,8 @@ def to_ascii(gray: np.ndarray, alpha: np.ndarray, cols: int = COLS, rows: int = 
             if small_a[y, x] < 30:
                 chars.append(" ")
                 continue
-            idx = int(round((255 - int(small[y, x])) / 255 * last))
+            value = ((255 - int(small[y, x])) / 255.0) ** MAP_GAMMA
+            idx = int(round(value * last))
             chars.append(RAMP[max(0, min(last, idx))])
         lines.append("".join(chars))
     return _trim_blank_edges(lines)

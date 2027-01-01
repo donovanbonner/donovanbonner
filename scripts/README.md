@@ -9,8 +9,9 @@ scripts, not the SVGs.
 
 - **`gen_portrait.py`** — downloads or opens a photo, crops to head and
   shoulders, and prints the ASCII portrait. The source photo is not committed.
-  The person is segmented with `rembg`, then CLAHE, gamma, and edge
-  emphasis keep the face readable.
+  The person is segmented with `rembg` and cropped tightly to the face.
+  Face-region CLAHE, unsharp, and edge emphasis keep the eyes and mouth
+  readable.
 - **`gen_profile.py`** — writes `assets/profile.svg` and
   `assets/dark/profile.svg` from that portrait plus the facts already on the
   profile.
